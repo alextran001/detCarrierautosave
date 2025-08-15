@@ -1,0 +1,4 @@
+# prefix used for all PVs in this IOC
+#epicsEnvSet("PREFIX", "acsMotion:")
+epicsEnvSet("PREFIX", "x19Det:")
+

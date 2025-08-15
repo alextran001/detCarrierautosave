@@ -1,0 +1,5 @@
+NAME=detCarrierautosave
+USER=softioc-nyx
+HOST=xf19id2-ioc1
+PORT=5317
+CHDIR="/epics/iocs/detCarrierautosave/modules/motorAcsMotion/iocs/acsMotionIOC/iocBoot/iocAcsMotion"

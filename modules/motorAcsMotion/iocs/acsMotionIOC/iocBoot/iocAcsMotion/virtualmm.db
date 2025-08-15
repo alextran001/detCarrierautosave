@@ -1,0 +1,80 @@
+#Substitution examples, P=x19Det: , R = DET:DZ1
+record(calcout, "$(P)$(R)-um_to_mm") {
+    field(DESC,"convert um to mm and not process")
+    field(INPA, "$(P)$(R).VAL")       # Read value from the um motor record
+    field(CALC, "A / 1000")           # Convert micrometers to millimeters
+    field(OUT, "$(P)$(R)-virtual_mm.VAL")   # Write the converted value to the virtual motor and not process
+}
+
+record(calcout, "$(P)$(R)-mm_to_um") {
+    field(DESC,"convert mm to um and process")
+    # Read value from the virtual motor in mm into default A
+    field(CALC, "A * 1000")           # Convert millimeters to micrometers
+    field(OUT, "$(P)$(R).VAL PP")    # Write the converted value back to the raw motor and process
+}
+
+record(motor, "$(P)$(R)-virtual_mm") {
+    field(DTYP, "Soft Channel")
+    field(DESC, "Virtual Motor in millimeters")
+    field(EGU, "mm")
+    field(SCAN,"Passive")
+
+    # "Use Readback Interface"
+    field(URIP, "Yes")
+    # Where to read the readback from
+    field(RDBL, "$(P)$(R)-RBV NPP NMS")
+
+    # 9.999e4 no retry to prevent jittering, end-begin
+    #field(RTRY, 0)
+
+    # Where to write the setpoint to
+    # Output to upstream, inboard and outboard motors
+    field(OUT, "$(P)$(R)-mm_to_um PP MS")
+    field(PREC,"3")
+    field(TWV,"1")
+    # How to stop this motion, from or input
+    field(STOO, "$(P)$(R).STOP PP MS")
+
+    # Where to get "done moving" status from or input
+    field(DINP, "$(P)$(R).DMOV NPP MS")
+
+    # Dial Limits
+    #field(DHLM, "10.0")
+    #field(DLLM, "-10.0")
+
+    field(MRES, "$(P)$(R)-MRES NPP MS")
+    field(RRES, "1.0")
+
+}
+
+# Calculate RDBL in mm
+record(calc,"$(P)$(R)-RBV"){
+    field(INPA,"$(P)$(R).RBV NPP MS")
+    field(CALC,"A/1000")
+    field(PREC,"3")
+    #field(TPRO, 1)
+}
+
+
+# Calculate MRES in mm
+record(calc,"$(P)$(R)-MRES"){
+    field(INPA,"$(P)$(R).MRES NPP MS")
+    field(CALC,"A/1000")
+    field(PREC,"3")
+    #field(TPRO, 1)
+}
+
+# Calculate DHLM in mm
+record(calc,"$(P)$(R)-DHLM"){
+    field(INPA,"$(P)$(R).DHLM NPP MS")
+    field(CALC,"A/1000")
+    field(PREC,"3")
+}
+
+# Calculate DLLM in mm
+record(calc,"$(P)$(R)-DLLM"){
+    field(INPA,"$(P)$(R).DLLM NPP MS")
+    field(CALC,"A/1000")
+    field(PREC,"3")
+}
+

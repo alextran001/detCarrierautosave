@@ -1,0 +1,51 @@
+record(longout, "$(P)$(R)-CalibrateDetDist") {
+    field(DESC, "Calibrate DetDistance in mm")
+    field(VAL, "122")  # Initial value
+    field(DTYP, "Soft Channel")
+}
+
+record(longout, "$(P)$(R)-CalibrateZ1") {
+    field(DESC, "Calibrated detector distZ1 in mm")  # Calibrated distZ1 at detector distance
+    field(VAL, "0")  # Initial value
+    field(DTYP, "Soft Channel")
+}
+
+record(ai, "$(P)$(R)-DetDistance") {
+    field(DESC, "Desired detector distance in mm")
+    field(PREC,"3")
+    field(FLNK, "$(P)$(R)-MoveDet PP")  # store input for MoveDet to  process it
+    field(TPRO, "1")  # Enable debugging for processing
+}
+
+record(calcout, "$(P)$(R)-MoveDet") {
+    field(DESC, "Desired detector distance in mm")
+    # A = Desired Distance
+    # B = Calibrated Z1 Distance
+    # C = Calibrated Distance
+    # Convert mm to um
+    field(INPA, "$(P)$(R)-DetDistance.VAL NPP")  # Link to DetDistance record value
+    field(INPB, "$(P)$(R)-CalibrateZ1.VAL NPP")  # Link to CalibrateZ1 record value
+    field(INPC, "$(P)$(R)-CalibrateDetDist.VAL NPP")  # Link to CalibrateDetDist record value
+    field(CALC, "(A+B-C)>=0?(A+B-C)*1000:B")  # Ensure no negative distance, convert mm to micrometers
+    field(VAL, "0")
+    field(OUT, "$(P)$(R).VAL PP")  # Write the result to RawMotor.VAL and process it
+    field(TPRO, "1")  # Enable debugging for processing
+}
+
+
+
+record(ai,"$(P)$(R)-TEST")
+{
+     
+     field(VAL,0)
+     field(PREC,"5")
+     field(FLNK, "$(P)$(R)-OUT PP")
+}
+
+record(calcout,"$(P)$(R)-OUT")
+{
+     field(INPA, "$(P)$(R)-TEST.VAL")
+     field(CALC, "A")
+     field(OUT, "$(P)$(R).VAL PP")  # Write the result to DET:DZ1
+     field(PREC,"5")
+}

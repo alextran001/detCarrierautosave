@@ -1,0 +1,33 @@
+dbpf DET:Y.UEIP		"Yes"
+dbpf DET:X.UEIP		"Yes"
+dbpf DET:Z1.UEIP	"Yes"
+dbpf DET:Z2.UEIP	"No"
+
+dbpf DET:Y.ERES		"5E-2"
+dbpf DET:X.ERES		"5E-2"
+dbpf DET:Z1.ERES 	"3.8147E-2"
+
+dbpf DET:Y.RTRY		"0"
+dbpf DET:X.RTRY		"0"
+dbpf DET:Z1.RTRY	"0"
+dbpf DET:Z2.RTRY	"0"
+
+dbpf DET:Y:MODE_RBV.SCAN	"1 second"
+dbpf DET:X:MODE_RBV.SCAN	"1 second"
+dbpf DET:Z1:MODE_RBV.SCAN	"1 second"
+
+dbpf DET:TAGS_PROG_STAT_RBV.SCAN	"1 second"
+
+dbpf DET:Y:FAULT_STAT_RBV.SCAN		"1 second"
+dbpf DET:X:FAULT_STAT_RBV.SCAN		"1 second"
+dbpf DET:Z1:FAULT_STAT_RBV.SCAN		"1 second"
+dbpf DET:Z2:FAULT_STAT_RBV.SCAN		"1 second"
+
+dbpf DET:Z1:POS_SW_STAT_RBV.SCAN	"1 second"
+dbpf DET:COVER:UP_STAT_RBV.SCAN		"1 second"
+dbpf DET:COVER:DN_STAT_RBV.SCAN		"1 second"
+
+dbpf DET:Y:MFLAGS_STAT_RBV.SCAN		"1 second"
+dbpf DET:X:MFLAGS_STAT_RBV.SCAN		"1 second"
+dbpf DET:Z1:MFLAGS_STAT_RBV.SCAN	"1 second"
+dbpf DET:Z2:MFLAGS_STAT_RBV.SCAN	"1 second"

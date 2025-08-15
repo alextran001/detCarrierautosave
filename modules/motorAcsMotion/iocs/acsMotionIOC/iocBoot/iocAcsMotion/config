@@ -1,0 +1,5 @@
+NAME=detCarrier
+USER=softioc-nyx
+HOST=xf19id2-ioc1
+PORT=5314
+CHDIR="/epics/iocs/detCarrier/modules/motorAcsMotion/iocs/acsMotionIOC/iocBoot/iocAcsMotion"

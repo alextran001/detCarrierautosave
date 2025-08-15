@@ -1,0 +1,4 @@
+NAME=motorAcsMotion
+USER=softioc-nyx
+HOST=xf19id2-ioc1
+PORT=4055

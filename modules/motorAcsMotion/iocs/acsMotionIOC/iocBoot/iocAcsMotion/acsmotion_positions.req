@@ -1,0 +1,15 @@
+# Motor record positions
+# Real motors
+
+# Detector Vertical
+x19Det:DET:DY.VAL
+
+# Detector Horizontal
+x19Det:DET:DX.VAL
+
+# Detector Fixed Top DZ2
+x19Det:DET:DZ2.VAL
+
+# Detector Top DZ1
+x19Det:DET:DZ1.VAL
+

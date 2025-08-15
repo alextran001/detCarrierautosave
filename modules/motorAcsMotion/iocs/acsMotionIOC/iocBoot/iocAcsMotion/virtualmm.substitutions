@@ -1,0 +1,9 @@
+file "./virtualmm.db"
+{
+pattern
+{R}
+{DET:DX}
+{DET:DY}
+{DET:DZ1}
+{DET:DZ2}
+}
