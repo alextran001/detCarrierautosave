@@ -66,6 +66,9 @@ dbLoadRecords("$(AUTOSAVE)/db/save_restoreStatus.db","P=$(PREFIX)")
 # Ok to retry connecting to PVs whose initial connection attempt failed?
 save_restoreSet_CAReconnect(1)
 
+# Set callback timeout to trigger save on disconnect (shutdown)
+save_restoreSet_CallbackTimeout(5)
+
 # restore settings in pass 0 so encoder ratio is set correctly for position restore in device support init
 set_pass0_restoreFile("acsmotion_settings.sav")
 # restore positions in pass 0 so motors don't move
@@ -80,7 +83,8 @@ create_monitor_set("acsmotion_positions.req", 5, "")
 # Save motor settings every 30 seconds
 create_monitor_set("acsmotion_settings.req", 30, "")
 
-
+# Set callback timeout to trigger save on disconnect (shutdown)
+save_restoreSet_CallbackTimeout(5)
 
 ## motorUtil (allstop & alldone)
 motorUtilInit("$(PREFIX)")
