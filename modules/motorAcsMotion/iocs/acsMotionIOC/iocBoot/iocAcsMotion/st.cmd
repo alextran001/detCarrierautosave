@@ -78,6 +78,9 @@ set_pass1_restoreFile("acsmotion_settings.sav")
 
 iocInit
 
+ # Wait 5 seconds before starting autosave
+epicsThreadSleep(5.0)  
+
 # Save motor positions every 5 seconds
 create_monitor_set("acsmotion_positions.req", 5, "")
 # Save motor settings every 30 seconds
