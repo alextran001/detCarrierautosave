@@ -10,6 +10,8 @@ include/
 /iocsh/
 lib/
 templates/
+as/
+.gitignore
 cdCommands
 envPaths
 dllPath.bat
