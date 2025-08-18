@@ -17,3 +17,8 @@ file "motor_settings.req"       P=x19Det:DET:DZ2, M=Mtr
 
 # Detector Bottom DZ1
 file "motor_settings.req"       P=x19Det:DET:DZ1, M=Mtr
+
+x19Det:DET:DZ1.OFF
+x19Det:DET:DZ2.OFF
+x19Det:DET:DX.OFF
+x19Det:DET:DY.OFF
